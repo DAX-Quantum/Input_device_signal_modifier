@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('pinmouse-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>PinMouse Studio — Mouse Signal Remapper</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Pinterest-style icon navigation rail -->
+    <nav class="rail" aria-label="Main navigation">
+      <button type="button" class="rail-brand" data-nav="board" aria-label="PinMouse Studio Home" title="PinMouse Studio">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#E60023"/>
+          <rect x="10.5" y="7" width="11" height="18" rx="5.5" fill="#FFFFFF"/>
+          <rect x="14.75" y="10.5" width="2.5" height="5.5" rx="1.25" fill="#E60023"/>
+        </svg>
+      </button>
+
+      <div class="rail-group">
+        <button type="button" class="rail-btn is-active" data-nav="board" aria-label="Explore Pins" aria-current="page" title="Explore Rule Pins">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        </button>
+
+        <button type="button" class="rail-btn" data-nav="apps" aria-label="App Boards" title="App Boards (Chrome, VS Code…)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="12" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="17" width="8" height="4" rx="1.5"/></svg>
+        </button>
+
+        <button type="button" class="rail-btn" data-nav="devices" aria-label="Devices" title="Internal & External Devices">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="6"/><line x1="12" y1="6" x2="12" y2="10"/></svg>
+        </button>
+
+        <button type="button" class="rail-btn" data-nav="live" aria-label="Live Signal Monitor" title="Live Signal Monitor & Sandbox">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 12 6 12 9 4 15 20 18 12 22 12"/></svg>
+        </button>
+
+        <button type="button" class="rail-btn" data-nav="packs" aria-label="Idea Packs" title="Curated Rule Packs">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        </button>
+
+        <button type="button" class="rail-btn rail-create" id="railCreateBtn" aria-label="Create new rule pin" title="Create New Rule Pin">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-btn" data-nav="settings" aria-label="Safety & Settings" title="Safety & Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main scrollable stage -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="search-wrap" role="search">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="search" placeholder="Search pins by app, button, shortcut, or device…" autocomplete="off" aria-label="Search rule pins">
+          <button type="button" id="searchClearBtn" class="search-clear" hidden aria-label="Clear search">×</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="engineToggleBtn" class="status-pill is-active" aria-live="polite" title="Click to pause or resume all mouse remapping">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="engineStatusLabel">Active</span>
+          </button>
+
+          <button type="button" class="hotkey-pill" id="hotkeyHintBtn" title="Global emergency pause shortcut (works even if Left Click is remapped)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="hotkeyLabel">Ctrl+Alt+Shift+P</span>
+          </button>
+
+          <button type="button" id="newPinBtn" class="btn-pin-red">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Pin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Horizontal Pinterest-style category chip strip (shown on board view) -->
+      <div class="chip-strip-wrap" id="chipStripWrap">
+        <div class="chip-strip" id="filterChips" role="toolbar" aria-label="Filter rule pins"></div>
+      </div>
+
+      <main id="viewContainer" class="view-container">
+        <!-- Populated dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Pinterest Pin Detail / Editor Dialog -->
+  <dialog id="pinDialog" class="pin-dialog" closedby="any" aria-labelledby="pinDialogTitle">
+    <div class="pin-dialog-inner">
+      <button type="button" class="dialog-close-btn" id="pinDialogClose" aria-label="Close pin editor">×</button>
+
+      <div class="pin-dialog-visual">
+        <div class="visual-stage-head">
+          <span class="visual-badge" id="editorAppBadge">All Apps</span>
+          <span class="visual-device-badge" id="editorDeviceBadge">All Devices</span>
+        </div>
+        <div id="editorMouseWrap" class="editor-mouse-wrap"></div>
+        <p class="visual-hint">Click any button or wheel arrow on the mouse to pick your trigger signal.</p>
+        <div class="editor-safety-note" id="editorLeftWarn" hidden>
+          <strong>⚠ Left Click Guardrail:</strong> Self-protection keeps clicks working inside PinMouse Studio. Press <kbd id="editorHotkeyKbd">Ctrl+Alt+Shift+P</kbd> anytime to pause globally.
+        </div>
+      </div>
+
+      <form id="pinForm" class="pin-dialog-form">
+        <div class="form-head">
+          <h1 id="pinDialogTitle">Create Rule Pin</h1>
+          <label class="switch-row">
+            <input type="checkbox" id="ruleEnabled" checked>
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span class="switch-label">Active</span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Pin title</span>
+          <input type="text" id="ruleTitle" maxlength="120" required placeholder="e.g., Side Back → Reopen Tab">
+        </label>
+
+        <label class="field">
+          <span>Note</span>
+          <textarea id="ruleNote" rows="2" maxlength="400" placeholder="What does this signal transformation do?"></textarea>
+        </label>
+
+        <div class="field-grid-2">
+          <label class="field">
+            <span>App board (profile)</span>
+            <select id="ruleProfile"></select>
+          </label>
+
+          <label class="field">
+            <span>Device target</span>
+            <select id="ruleDevice"></select>
+          </label>
+        </div>
+
+        <div class="field-grid-2">
+          <label class="field">
+            <span>Trigger signal</span>
+            <select id="ruleTrigger"></select>
+          </label>
+
+          <label class="field">
+            <span>Priority (higher overrides)</span>
+            <input type="number" id="rulePriority" min="-100" max="100" value="10">
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Require modifier keys (optional)</span>
+          <div class="mod-pills" id="ruleModifiers">
+            <label class="mod-pill"><input type="checkbox" value="ctrl"><span>Ctrl</span></label>
+            <label class="mod-pill"><input type="checkbox" value="shift"><span>Shift</span></label>
+            <label class="mod-pill"><input type="checkbox" value="alt"><span>Alt</span></label>
+            <label class="mod-pill"><input type="checkbox" value="win"><span>Win</span></label>
+          </div>
+        </div>
+
+        <div class="field-grid-2">
+          <label class="field">
+            <span>Match window title (optional)</span>
+            <input type="text" id="ruleTitleMatch" maxlength="120" placeholder="e.g., YouTube or GitHub">
+          </label>
+
+          <label class="field">
+            <span>Transform action</span>
+            <select id="ruleActionType"></select>
+          </label>
+        </div>
+
+        <div id="actionValueSlot" class="action-value-slot"></div>
+
+        <div class="field-grid-2">
+          <label class="field">
+            <span>Pin artwork style</span>
+            <select id="ruleArtStyle">
+              <option value="poster">Bold Poster</option>
+              <option value="code">Code Dark</option>
+              <option value="wave">Soft Wave</option>
+              <option value="blueprint">Blueprint Grid</option>
+              <option value="neon">Midnight Neon</option>
+              <option value="editorial">Warm Editorial</option>
+              <option value="pill">Pastel Pill</option>
+              <option value="minimal">Clean Minimal</option>
+              <option value="device">Device Showcase</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Card height (masonry rhythm)</span>
+            <select id="ruleAspect">
+              <option value="tall">Tall</option>
+              <option value="medium">Medium</option>
+              <option value="square">Square</option>
+              <option value="short">Compact</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dialog-footer">
+          <div class="dialog-footer-left">
+            <button type="button" class="btn-ghost-danger" id="ruleDeleteBtn" hidden>Delete</button>
+            <button type="button" class="btn-ghost" id="ruleDuplicateBtn" hidden>Duplicate</button>
+            <button type="button" class="btn-ghost" id="ruleSimulateBtn" hidden>Test Preview</button>
+          </div>
+          <div class="dialog-footer-right">
+            <button type="button" class="btn-soft" id="ruleCancelBtn">Cancel</button>
+            <button type="submit" class="btn-pin-red">Save Pin</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Create App Board Dialog -->
+  <dialog id="appDialog" class="compact-dialog" closedby="any" aria-labelledby="appDialogTitle">
+    <form id="appForm" class="compact-dialog-inner">
+      <div class="form-head">
+        <h1 id="appDialogTitle">Create App Board</h1>
+        <button type="button" class="dialog-close-btn is-inline" id="appDialogClose" aria-label="Close">×</button>
+      </div>
+      <p class="dialog-sub">Mouse rules on this board automatically activate whenever you hover or focus that app.</p>
+
+      <div class="field">
+        <div class="field-row-head">
+          <span>Pick from open apps</span>
+          <button type="button" class="btn-link" id="refreshAppsBtn">Refresh</button>
+        </div>
+        <div id="runningAppsPicker" class="running-apps-list"></div>
+      </div>
+
+      <div class="field-grid-2">
+        <label class="field">
+          <span>Board name</span>
+          <input type="text" id="appNameInput" required maxlength="60" placeholder="e.g., Figma">
+        </label>
+        <label class="field">
+          <span>Executable (.exe)</span>
+          <div class="input-with-btn">
+            <input type="text" id="appExeInput" required maxlength="120" placeholder="figma.exe">
+            <button type="button" class="btn-soft btn-sm" id="browseExeBtn">Browse</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="field-grid-2">
+        <label class="field">
+          <span>Board color</span>
+          <input type="color" id="appColorInput" value="#7C3AED">
+        </label>
+        <label class="field">
+          <span>Icon</span>
+          <select id="appIconInput">
+            <option value="code">Code</option>
+            <option value="chrome">Browser</option>
+            <option value="folder">Folder</option>
+            <option value="music">Media</option>
+            <option value="globe">App / Globe</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Short description</span>
+        <input type="text" id="appDescInput" maxlength="200" placeholder="What mouse workflow is this board for?">
+      </label>
+
+      <div class="dialog-footer-simple">
+        <button type="button" class="btn-soft" id="appCancelBtn">Cancel</button>
+        <button type="submit" class="btn-pin-red">Create Board</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete Confirmation Dialog -->
+  <dialog id="confirmDialog" class="compact-dialog is-tiny" closedby="any" aria-labelledby="confirmDialogTitle">
+    <form method="dialog" class="compact-dialog-inner">
+      <h1 id="confirmDialogTitle">Delete this pin?</h1>
+      <p class="dialog-sub" id="confirmDialogBody">This removes the signal mapping immediately.</p>
+      <div class="dialog-footer-simple">
+        <button type="submit" value="cancel" class="btn-soft" autofocus>Keep it</button>
+        <button type="submit" value="confirm" class="btn-pin-red">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Sleek Pinterest-style Toast -->
+  <div id="toastBar" class="toast-bar" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

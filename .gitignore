@@ -1,0 +1,12 @@
+# Compiled native engine (rebuilt automatically via build.ps1 / Start-PinMouse.cmd)
+bin/
+
+# Runtime user configuration & backups
+data/
+*.tmp
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
